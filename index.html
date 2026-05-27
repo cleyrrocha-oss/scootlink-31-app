@@ -1,0 +1,333 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scootlink — Central de Monitoramento</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        body {
+            background-color: #1a252f;
+            color: #ecf0f1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #3498db;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: #2c3e50;
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        h2 { text-align: center; font-size: 1.4rem; margin-bottom: 8px; color: #fff; }
+        .subtitle { text-align: center; font-size: 0.85rem; color: #bdc3c7; margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.85rem; color: #bdc3c7; margin-bottom: 6px; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: #34495e;
+            border: 1px solid #465d75;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus { border-color: #3498db; }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #2ecc71;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #27ae60; }
+
+        /* Ocultação de Telas */
+        .tela { display: none; }
+
+        /* Estilos de Explanação e Pagamento */
+        .how-it-works {
+            background: #34495e;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .how-it-works strong { color: #fff; }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .method-card {
+            flex: 1;
+            background: #34495e;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .method-card.active { border-color: #3498db; background: #2980b9; }
+
+        /* Status da Caixa-Preta */
+        .status-box {
+            background: #34495e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-left: 5px solid #2ecc71;
+        }
+        .status-box.perigo { border-left-color: #e74c3c; }
+        
+        .plate-badge {
+            background: #ecf0f1;
+            color: #2c3e50;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .log-list {
+            background: #1a252f;
+            padding: 10px;
+            border-radius: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+        .log-list { margin-top: 10px; padding: 10px; }
+        .log-item { padding: 6px 0; border-bottom: 1px solid #2c3e50; color: #2ecc71; }
+        .log-item.infracao { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="brand">NEURAORB — SMART CITIES</div>
+
+    <div class="card">
+        
+        <div id="telaCadastro" class="tela">
+            <h2>Ativação Scootlink</h2>
+            <p class="subtitle">Insira os dados para ativar a Caixa-Preta da Scooter</p>
+            
+            <div class="form-group">
+                <label>Nome do Menor (Condutor):</label>
+                <input type="text" id="nomeMenor" placeholder="Ex: Gabriel Moreira">
+            </div>
+
+            <div class="form-group">
+                <label>Sugestão de Placa Comercial:</label>
+                <input type="text" id="placaDesejada" placeholder="Ex: AHJ@3407" style="text-transform: uppercase;">
+            </div>
+
+            <div class="form-group">
+                <label>WhatsApp do Pai/Responsável:</label>
+                <input type="tel" id="whatsPai" placeholder="Ex: (19) 99999-9999">
+            </div>
+
+            <button class="btn" onclick="salvarCadastro()">Avançar para Ativação dos Pais</button>
+        </div>
+
+        <div id="telaPagamento" class="tela">
+            <h2>Ativação do Responsável</h2>
+            <p class="subtitle">Assinatura do Monitoramento Residencial</p>
+            
+            <div class="how-it-works">
+                <p><strong>Como o Scootlink funciona?</strong></p>
+                <p style="margin-top: 5px;">1. O celular do menor grava a velocidade e trajetos de forma silenciosa na rua, burlando bloqueios de internet.</p>
+                <p style="margin-top: 3px;">2. Ao chegar em casa, os dados são auditados e exibidos neste painel.</p>
+                <p style="margin-top: 3px;">3. Infrações de trânsito ou velocidade geram alertas visuais bloqueados.</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 10px;">
+                <span style="font-size: 0.9rem; color: #bdc3c7;">Plano Recorrente Mensal</span><br>
+                <strong style="font-size: 1.6rem; color: #2ecc71;">R$ 29,90 / mês</strong>
+            </div>
+
+            <label style="text-align: left;">Escolha a forma de pagamento:</label>
+            <div class="payment-methods">
+                <div class="method-card active" id="methodPix" onclick="selecionarMetodo('pix')">📱 PIX</div>
+                <div class="method-card" id="methodCard" onclick="selecionarMetodo('card')">💳 Cartão</div>
+            </div>
+
+            <div id="areaPix" style="text-align: center; padding: 10px; background: #34495e; border-radius: 6px; font-size: 0.85rem; margin-bottom: 15px;">
+                Copia e Cola Pix gerado automaticamente para a Neuraorb.<br>
+                <span style="color: #3498db; font-family: monospace; display: block; margin-top: 5px; overflow: hidden; text-overflow: ellipsis;">00020101021126340014br.gov.bcb.pix...</span>
+            </div>
+
+            <div id="areaCartao" style="display: none; margin-bottom: 15px;">
+                <input type="text" id="numCartao" placeholder="Número do Cartão de Crédito" style="margin-bottom: 8px;">
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="valCartao" placeholder="MM/AA">
+                    <input type="text" id="cvvCartao" placeholder="CVV">
+                </div>
+            </div>
+
+            <button class="btn" onclick="confirmarPagamento()">Confirmar e Abrir Painel</button>
+        </div>
+
+        <div id="telaMonitoramento" class="tela">
+            <h2>Caixa-Preta Ativa</h2>
+            <p class="subtitle" id="boasVindas">Condutor: Carregando...</p>
+            
+            <div class="status-box" id="statusBox">
+                <span style="font-size: 0.85rem; color: #bdc3c7;">ASSINATURA ATIVA (R$ 29,90)</span><br>
+                <div class="plate-badge" id="exibirPlaca">AAA-0000</div>
+                <div id="statusTexto" style="margin-top: 10px; font-weight: bold; color: #2ecc71;">✓ Auditoria Residencial Liberada</div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #bdc3c7; margin-bottom: 8px; text-align: left;">Histórico de Auditoria Local (Ponto A ao B):</p>
+            <div class="log-list" id="logAuditoria">
+                </div>
+
+            <button class="btn" style="background: #e67e22; margin-top: 15px;" onclick="simularInfracao()">Simular Infração (Para Demo)</button>
+            <button class="btn" style="background: #7f8c8d;" onclick="limparSistema()">Limpar Dispositivo (Pai)</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ESSA FUNÇÃO AGORA ESPERA TODO O HTML CARREGAR PARA NÃO GERAR O ERRO DA IMAGEM
+        document.addEventListener("DOMContentLoaded", function() {
+            verificarFluxoUsuario();
+        });
+
+        function verificarFluxoUsuario() {
+            const cadastrado = localStorage.getItem('scootlink_cadastro_ativo');
+            const pago = localStorage.getItem('scootlink_pago');
+            
+            if (cadastrado === 'sim' && pago === 'sim') {
+                mudarTela('telaMonitoramento');
+                document.getElementById('boasVindas').innerText = "Condutor: " + localStorage.getItem('scootlink_nome');
+                document.getElementById('exibirPlaca').innerText = localStorage.getItem('scootlink_placa');
+                
+                document.getElementById('logAuditoria').innerHTML = '';
+                adicionarLog("14:20", "Ponto A (Saída)", "Trajeto iniciado dentro do limite", false);
+            } else if (cadastrado === 'sim' && pago !== 'sim') {
+                mudarTela('telaPagamento');
+            } else {
+                mudarTela('telaCadastro');
+            }
+        }
+
+        function mudarTela(idTela) {
+            // Oculta todas e exibe apenas a correta com segurança
+            document.getElementById('telaCadastro').style.display = 'none';
+            document.getElementById('telaPagamento').style.display = 'none';
+            document.getElementById('telaMonitoramento').style.display = 'none';
+            
+            const telaAlvo = document.getElementById(idTela);
+            if(telaAlvo) {
+                telaAlvo.style.display = 'block';
+            }
+        }
+
+        function salvarCadastro() {
+            const nome = document.getElementById('nomeMenor').value.trim();
+            const placa = document.getElementById('placaDesejada').value.trim().toUpperCase();
+            const whats = document.getElementById('whatsPai').value.trim();
+
+            if (!nome || !placa || !whats) {
+                alert("Por favor, preencha todos os campos do kit.");
+                return;
+            }
+
+            localStorage.setItem('scootlink_nome', nome);
+            localStorage.setItem('scootlink_placa', placa);
+            localStorage.setItem('scootlink_whats', whats);
+            localStorage.setItem('scootlink_cadastro_ativo', 'sim');
+
+            verificarFluxoUsuario();
+        }
+
+        function selecionarMetodo(metodo) {
+            if (metodo === 'pix') {
+                document.getElementById('methodPix').className = "method-card active";
+                document.getElementById('methodCard').className = "method-card";
+                document.getElementById('areaPix').style.display = "block";
+                document.getElementById('areaCartao').style.display = "none";
+            } else {
+                document.getElementById('methodCard').className = "method-card active";
+                document.getElementById('methodPix').className = "method-card";
+                document.getElementById('areaPix').style.display = "none";
+                document.getElementById('areaCartao').style.display = "block";
+            }
+        }
+
+        function confirmarPagamento() {
+            localStorage.setItem('scootlink_pago', 'sim');
+            alert("Pagamento processado com sucesso pela Neuraorb! Assinatura de R$ 29,90/mês ativa.");
+            verificarFluxoUsuario();
+        }
+
+        function adicionarLog(horario, ponto, mensagem, isInfracao) {
+            const lista = document.getElementById('logAuditoria');
+            if(lista) {
+                const item = document.createElement('div');
+                item.className = `log-item ${isInfracao ? 'infracao' : ''}`;
+                item.innerHTML = `[${horario}] ${ponto}: ${mensagem}`;
+                lista.appendChild(item);
+            }
+        }
+
+        function simularInfracao() {
+            document.getElementById('statusBox').className = "status-box perigo";
+            document.getElementById('statusTexto').innerText = "⚠️ REGRAS QUEBRADAS DETECTADAS";
+            document.getElementById('statusTexto').style.color = "#e74c3c";
+            
+            const agora = new Date();
+            const horaFormatada = agora.getHours() + ":" + (agora.getMinutes()<10?'0':'') + agora.getMinutes();
+            
+            adicionarLog(horaFormatada, "Ponto B (Auditoria)", "Excesso de Velocidade na Calçada (27 km/h)", true);
+            alert("Infração injetada! O pai verá este alerta vermelho assim que abrir o app em casa.");
+        }
+
+        function limparSistema() {
+            const senha = prompt("Digite a senha do Responsável Legal para formatar a caixa-preta:");
+            if (senha !== null) {
+                localStorage.clear();
+                alert("Dispositivo limpo e pronto para novo ciclo.");
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
